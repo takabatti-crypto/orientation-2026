@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年4月 研修医オリエンテーション 事前学習資料</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --task-color: #d9534f;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --meta-bg: #e9ecef;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            scroll-behavior: smooth; /* スムーズスクロール用 */
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        .intro-text {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: #28a745;
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+        .progress-text {
+            text-align: right;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        details {
+            background: var(--card-bg);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        summary {
+            padding: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--primary-color);
+            color: white;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary.has-task {
+            background-color: var(--task-color);
+        }
+        .badge {
+            background: #ffc107;
+            color: #000;
+            font-size: 0.75em;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        .summary-title {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::after {
+            content: '▼';
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        details[open] summary::after {
+            content: '▲';
+        }
+        .details-content {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background-color: #fafafa;
+        }
+        .session-card {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .session-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        .break-time {
+            text-align: center;
+            background: #e2e3e5;
+            padding: 5px;
+            border-radius: 4px;
+            color: #383d41;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .meta-tag {
+            background: var(--meta-bg);
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #495057;
+            display: flex;
+            align-items: center;
+        }
+        .meta-tag strong {
+            margin-right: 5px;
+            color: #212529;
+        }
+        .task {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fdfdfd;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .task.optional-task {
+            border-left: 4px solid #adb5bd;
+            background: #f8f9fa;
+        }
+        .task input[type="checkbox"] {
+            margin-top: 5px;
+            margin-right: 15px;
+            transform: scale(1.5);
+            cursor: pointer;
+        }
+        .task-info {
+            flex-grow: 1;
+        }
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        /* 書籍へのページ内リンク用スタイル */
+        .book-link {
+            color: #0056b3;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .book-link::before {
+            content: '📖 ';
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            margin-right: 5px;
+        }
+        .btn-test {
+            background: #28a745;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .attendee-box {
+            background-color: #fff3cd;
+            border: 2px solid #ffecb5;
+            padding: 12px;
+            border-radius: 8px;
+            color: #856404;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        hr {
+            border: 0;
+            border-top: 1px dashed #ccc;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>2026年4月 研修医オリエンテーション<br>事前学習資料</h1>
+    </header>
+
+    <div class="intro-text">
+        <p>4月第1〜2週まではオリエンテーション期間です。即戦力になっていただくために，救急外来や病棟での初期対応について，2年目研修医がみっちりレクチャーしてくれます。</p>
+        <p>また，医師だけでは医療は成り立ちません。現場ではいろいろな職種と協働する必要がありますが，医学部教育では他の職種が何を大切にしているのか，あまり教育されていないと思います。オリエンテーションの中で，病院で働くいろいろな職種の方からも話を聞いて，どんなときに相談すればいいのか，確認してください。</p>
+        <p>オリエンテーションをより学習効果の高いものにするため，皆様には事前学習資料を送付させていただきます。<br>可能な範囲で目を通していただければ幸いです。よろしくお願いいたします。</p>
+    </div>
+
+    <div>
+        <h3>必須課題の進捗状況</h3>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">0% 完了</div>
+    </div>
+
+    <details>
+        <summary class="has-task">
+            <div class="summary-title">4/1 (水) オリエンテーション・救急初期評価 <span class="badge">事前課題あり</span></div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 8:30-10:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 小会議室</span>
+                    <span class="meta-tag"><strong>担当:</strong> 人事課</span>
+                </div>
+                <div class="session-title">人事関係オリエンテーション・顔合わせ</div>
+                <ul>
+                    <li>8:30-9:00: 人事課へ集合、人事課よりオリエンテーション</li>
+                    <li>9:10-9:25: 研修医顔合わせ（病院長、副院長、主任部長）</li>
+                    <li>9:30-10:00: オリエンテーション</li>
+                </ul>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 10:00-12:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター1階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 救急科 髙場先生</span>
+                </div>
+                <div class="session-title">オリエンテーションのオリエンテーション</div>
+            </div>
+
+            <div class="break-time">12:00-13:00 昼休憩</div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 13:00-14:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 小会議室</span>
+                    <span class="meta-tag"><strong>担当:</strong> 人事課・総務課</span>
+                </div>
+                <div class="session-title">各種研修</div>
+                <ul>
+                    <li>13:00-13:30: 接遇研修、働き方改革について (人事課)</li>
+                    <li>13:30-14:00: コンプライアンス研修 (総務課)</li>
+                </ul>
+            </div>
+
+            <div class="session-card" style="border: 2px solid var(--task-color);">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 14:00-17:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター1階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">「救急初期評価 内因性疾患編・外傷編」</div>
+                <p>参考書籍：<a onclick="openBooks()" class="book-link">みんなの救命救急科（2022）</a></p>
+                <p>救急患者の対応でまずすべきこと，それは「緊急性の評価」＆「安定化（蘇生）」です！<br>
+                まずは緊急性が高い患者を認識して，「ヤバい」と思ったら上級医を呼べるようになりましょう！<br>
+                この日は緊急性評価のための「ABCDアプローチ」をシミュレーション教育で反復練習します．<br>
+                事前学習として，YouTube動画＆確認テストを共有させていただきます．（テストは匿名でOK．回答や点数はチェックしません．）</p>
+                <p><strong>■以下のリンクからアクセス．</strong><br>
+                Airway①〜②，Breathing①〜④，Circulation①〜②，Dysfunction of CNS① まで，事前学習していただくとスムーズです．</p>
+                
+                <hr>
+                <h4 style="color:var(--primary-color);">■ Airway</h4>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_a1">
+                    <div class="task-info">
+                        <strong>【気道の評価】 Airway①</strong>
+                        <div>
+                            <a href="https://youtu.be/m061C6hYcEI" target="_blank" class="btn">動画視聴 (8:39)</a>
+                            <a href="https://forms.gle/tx5EGy4X3WzLtQL56" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_a2">
+                    <div class="task-info">
+                        <strong>【基本的な気道管理】 Airway②</strong>
+                        <div>
+                            <a href="https://youtu.be/YzCKwf24N6U" target="_blank" class="btn">動画視聴 (6:26)</a>
+                            <a href="https://forms.gle/jDZjNVehqnA3ogCp9" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task optional-task">
+                    <div class="task-info">
+                        <strong style="color: #666;">【発展・任意学習】 以下は、救急や麻酔科ローテ中に見てください</strong>
+                        <p>・【気管挿管の適応】 <a href="https://youtu.be/7HlpHIS-qLM" target="_blank">Airway③動画</a> / <a href="https://forms.gle/FLcemJ2G8TkrN39b8" target="_blank">テスト</a><br>
+                        ・【気管挿管の準備】 <a href="https://youtu.be/VDC4uE2iFLg" target="_blank">Airway④動画</a> / <a href="https://forms.gle/pKkSRvB2CTWccx6N8" target="_blank">テスト</a><br>
+                        ・【気管挿管の薬剤など】 <a href="https://share.evernote.com/note/447ede4b-f605-48ce-930e-a893a1b92f68" target="_blank">Evernoteリンク</a></p>
+                    </div>
+                </div>
+
+                <hr>
+                <h4 style="color:var(--primary-color);">■ Breathing</h4>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_b1">
+                    <div class="task-info">
+                        <strong>【呼吸のメカニズム】 Breathing①</strong>
+                        <div>
+                            <a href="https://youtu.be/SxPzLJ-idiU" target="_blank" class="btn">動画視聴 (9:39)</a>
+                            <a href="https://forms.gle/Cs2BFxjbZYEiYf947" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_b2">
+                    <div class="task-info">
+                        <strong>【呼吸のフィジカル】 Breathing②</strong>
+                        <div>
+                            <a href="https://youtu.be/jfmuFtDt5UM" target="_blank" class="btn">動画視聴 (12:13)</a>
+                            <a href="https://forms.gle/yEcHmwgTo96dgbdSA" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_b3">
+                    <div class="task-info">
+                        <strong>【酸素療法①】 Breathing③</strong>
+                        <div>
+                            <a href="https://youtu.be/ptBm0wIPp1I" target="_blank" class="btn">動画視聴 (14:01)</a>
+                            <a href="https://forms.gle/EPCuqptw7Qrjn2XG7" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_b4">
+                    <div class="task-info">
+                        <strong>【酸素療法②】 Breathing④</strong>
+                        <div>
+                            <a href="https://youtu.be/s9ExS9kE4Fw" target="_blank" class="btn">動画視聴 (11:10)</a>
+                            <a href="https://forms.gle/EPCuqptw7Qrjn2XG7" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task optional-task">
+                    <div class="task-info">
+                        <strong style="color: #666;">【発展・任意学習】 以下は、呼吸器内科や救急ローテ中に見てください</strong>
+                        <p>・【気管挿管の適応】 <a href="https://youtu.be/FJmphXGNJLs" target="_blank">Breathing⑤動画</a> / <a href="https://forms.gle/j8uKaTamxtdatZAZA" target="_blank">テスト</a><br>
+                        ・【人工呼吸の適応〜NPPVとIPPV】 <a href="https://youtu.be/DWcH-Erb2GE" target="_blank">Breathing⑥動画</a> / <a href="https://forms.gle/Q1zCdLYFGAjp5AxX7" target="_blank">テスト</a></p>
+                    </div>
+                </div>
+
+                <hr>
+                <h4 style="color:var(--primary-color);">■ Circulation</h4>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_c1">
+                    <div class="task-info">
+                        <strong>【ショックの認知】 Circulation①</strong>
+                        <div>
+                            <a href="https://youtu.be/Nzz8MS1zyco" target="_blank" class="btn">動画視聴 (8:51)</a>
+                            <a href="https://forms.gle/726yETYjuGS9niKG6" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_c2">
+                    <div class="task-info">
+                        <strong>【ショックの鑑別】 Circulation②</strong>
+                        <div>
+                            <a href="https://youtu.be/M7__U4nv1zo" target="_blank" class="btn">動画視聴 (13:46)</a>
+                            <a href="https://forms.gle/Y1UZJG1S2KnJ4P8i6" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+                <h4 style="color:var(--primary-color);">■ Dysfunction of CNS</h4>
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_d1">
+                    <div class="task-info">
+                        <strong>【意識の評価】 Dysfunction of CNS①</strong>
+                        <div>
+                            <a href="https://youtu.be/Y486GpBYdao" target="_blank" class="btn">動画視聴 (11:34)</a>
+                            <a href="https://forms.gle/F62A1kbHtsS64VjJ9" target="_blank" class="btn btn-test">確認テスト</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="task optional-task">
+                    <div class="task-info">
+                        <strong style="color: #666;">【発展・任意学習】 以下は、救急や脳神経内科・外科ローテ時に見てください</strong>
+                        <p>・【急性期脳梗塞】 <a href="https://youtu.be/xwe9IqLqinA" target="_blank">Dysfunction of CNS②動画</a> / <a href="https://forms.gle/RnSnkmME456HisDB6" target="_blank">テスト</a></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>
+            <div class="summary-title">4/2 (木) 事務説明・多職種の話</div>
+        </summary>
+        <div class="details-content">
+            <p style="color: var(--task-color); font-weight: bold;">※この日は全て、場所は大会議室</p>
+            
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-12:00</span>
+                    <span class="meta-tag"><strong>担当:</strong> 病院長、事務局長、人事課、労働組合</span>
+                </div>
+                <div class="session-title">事務的な説明</div>
+            </div>
+
+            <div class="break-time">12:00-13:00 昼休憩</div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 13:00-16:00</span>
+                    <span class="meta-tag"><strong>担当:</strong> 健康管理科、診療情報管理科、看護科、薬剤部、栄養科、施設資材課、臨床研究検査科、病理研究検査科、リハビリテーション科、放射線科、放射線治療科</span>
+                </div>
+                <div class="session-title">「いろいろな職種・部門の話①」</div>
+                <p>医療現場では多職種が協働しています。それぞれの職種がなにを大切にしていて、どういうときに相談すべきか、理解しましょう。<br>
+                参考書籍：<a onclick="openBooks()" class="book-link">研修医の羅針盤</a> 第1章2、3</p>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>
+            <div class="summary-title">4/3 (金) 医療安全・感染管理等</div>
+        </summary>
+        <div class="details-content">
+            <p style="color: var(--task-color); font-weight: bold;">※この日は全て、場所は大会議室</p>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-10:30</span>
+                    <span class="meta-tag"><strong>担当:</strong> 医事課、情報企画課、臨床工学科、地域医療連携室</span>
+                </div>
+                <div class="session-title">「いろいろな職種・部門の話①」</div>
+                <p>参考書籍：<a onclick="openBooks()" class="book-link">研修医の羅針盤</a> 第1章3、第3章2</p>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 10:40-12:00</span>
+                </div>
+                <div class="session-title">感染管理研修</div>
+                <p>患者や周囲だけでなく、自分の身を守るためにも、感染管理・医療安全は必須事項です。</p>
+            </div>
+
+            <div class="break-time">12:00-13:00 昼休憩</div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 13:00-17:00</span>
+                </div>
+                <div class="session-title">医療安全研修</div>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 18:30-</span>
+                </div>
+                <div class="session-title">懇親会</div>
+                <p><strong>会場名：広島サンプラザ</strong><br>
+                広電 商工センター前から徒歩5分<br>
+                <a href="https://www.hiroshima-sunplaza.com/access.html" target="_blank">アクセスマップ</a></p>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary class="has-task">
+            <div class="summary-title">4/4 (土) ICLS講習会① <span class="badge">事前課題あり</span></div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-17:30</span>
+                    <span class="meta-tag"><strong>場所:</strong> 南8階講堂</span>
+                </div>
+                
+                <div class="attendee-box">
+                    ⚠️ 受講者：安藤、植田、岡瀬、上國、熊谷、小林
+                </div>
+
+                <div class="session-title">ICLS講習会①</div>
+                <p>心停止患者は年間200人ほど搬送されます。必ず出会うので胸骨圧迫、マスク換気、除細動はマスターしましょう。こんな感じのシミュレーションをするので心停止患者に対するACLSアルゴリズムを頭に入れておこう。</p>
+                
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_icls1">
+                    <div class="task-info">
+                        <strong>【事前課題】 ACLSアルゴリズム動画視聴</strong>
+                        <p style="color: #d9534f; font-weight: bold; font-size: 0.9rem; margin: 5px 0;">※動画は4/4または4/11のどちらか1回視聴すればOKです。</p>
+                        <div>
+                            <a href="https://youtu.be/TK88f2zT4jQ?si=Ful36B_PIBjJWmZr" target="_blank" class="btn">シミュレーション動画を見る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary class="has-task">
+            <div class="summary-title">4/6 (月) グループワーク・カルテ等 <span class="badge">事前課題あり</span></div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-12:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 大会議室</span>
+                    <span class="meta-tag"><strong>担当:</strong> 人事課・看護科</span>
+                </div>
+                <div class="session-title">グループワーク</div>
+                <p>同期の絆を深めよう</p>
+            </div>
+
+            <div class="break-time">12:00-13:00 昼休憩</div>
+
+            <div class="session-card" style="border: 2px solid var(--task-color);">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 13:00-17:00</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">コンサルテーション / カルテの書き方</div>
+                <p>※2チームに分かれます</p>
+                
+                <h4>① コンサルテーション (場所：救命センター1階)</h4>
+                <p>参考書籍：<a onclick="openBooks()" class="book-link">研修医の羅針盤</a> 第1章5</p>
+
+                <h4>② カルテの書き方・使い方 (場所：研修医室)</h4>
+                <p>「型」が身につくカルテの書き方（以下の4章のみ目を通せばOK）</p>
+                
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_karte">
+                    <div class="task-info">
+                        <strong>【事前課題】 記事の通読</strong>
+                        <ul style="margin-top:5px; font-size:0.9rem;">
+                            <li><a href="https://www.igaku-shoin.co.jp/paper/archive/y2012/PA02989_04" target="_blank">記事1</a></li>
+                            <li><a href="https://www.igaku-shoin.co.jp/paper/archive/y2012/PA02993_05" target="_blank">記事2</a></li>
+                            <li><a href="https://www.igaku-shoin.co.jp/paper/archive/y2012/PA02997_04" target="_blank">記事3</a></li>
+                            <li><a href="https://www.igaku-shoin.co.jp/paper/archive/y2013/PA03026_04" target="_blank">記事4</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary class="has-task">
+            <div class="summary-title">4/7 (火) 病歴聴取・輸血等 <span class="badge">事前課題あり</span></div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-12:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター1階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">病歴聴取，病棟指示の出し方</div>
+                <p>参考書籍：<a onclick="openBooks()" class="book-link">研修医の羅針盤</a> 第1章1-2、第2章臨床推論0-2</p>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 12:00-12:15</span>
+                    <span class="meta-tag"><strong>担当:</strong> 在津先生</span>
+                </div>
+                <div class="session-title">病理解剖・CPCについて</div>
+            </div>
+
+            <div class="break-time">12:15-13:15 昼休憩</div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 13:15-14:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 研修医室？</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">おすすめ図書</div>
+            </div>
+
+            <div class="session-card" style="border: 2px solid var(--task-color);">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 14:00-17:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 検査科</span>
+                </div>
+                <div class="session-title">心電図 / 輸血 / 細菌検査</div>
+                <p>※3チームに分かれます。輸血のオーダーは絶対に失敗できません。</p>
+                <p>輸血については以下のリンクから「緊急輸血（p24-25）」の項目を一読しておいてください。</p>
+                
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_blood">
+                    <div class="task-info">
+                        <strong>【事前課題】 輸血に関する資料の確認</strong>
+                        <div>
+                            <a href="https://share.evernote.com/note/9bbf1193-d34d-e1d0-f823-1ced7f857f3e" target="_blank" class="btn">Evernote資料を読む</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px; border: 1px solid #dee2e6;">
+                    <strong>JA広島総合病院では、以下のように取り決められています。</strong>
+                    <ul style="list-style-type: none; padding-left: 0; margin-top: 10px; line-height: 1.8;">
+                        <li style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dotted #ccc;">
+                            <span style="color: #dc3545; font-weight: bold; font-size: 1.05rem;">緊急度Ⅰ：超緊急（危機的出血）</span><br>
+                            異形輸血（O型赤血球輸血）　必ず輸血前に2回血液型採取！
+                        </li>
+                        <li style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dotted #ccc;">
+                            <span style="color: #c99300; font-weight: bold; font-size: 1.05rem;">緊急度Ⅱ：30分以内に輸血</span><br>
+                            ABO同型　生食法
+                        </li>
+                        <li>
+                            <span style="color: #28a745; font-weight: bold; font-size: 1.05rem;">緊急度Ⅲ：60分以内に輸血</span><br>
+                            ABO同型　クームス法
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>
+            <div class="summary-title">4/8 (水) 医療機器・救急車同乗</div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 8:45-11:45</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター3階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 臨床工学科</span>
+                </div>
+                <div class="session-title">医療機器説明</div>
+                <p>（輸液ポンプ、シリンジポンプ、人工呼吸器など）</p>
+                <div style="margin-top: 10px;">
+                    <strong>【参考資料】</strong><br>
+                    <a href="https://www.youtube.com/watch?v=xdbM_ZjRTss" target="_blank" class="btn btn-secondary" style="background-color: #e0245e;">▶ 【35分で初心者を卒業】NPPVの完全講義</a>
+                </div>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 12:45-17:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 廿日市消防署</span>
+                </div>
+                <div class="session-title">救急車同乗実習</div>
+                <p>出動がない場合、BLS講習</p>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>
+            <div class="summary-title">4/9 (木) 感染症・縫合・頻用薬等</div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-12:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター1階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">感染症診療の原則</div>
+                <p>参考書籍：<a href="https://amzn.asia/d/0gSHwjMF" target="_blank" class="book-link">こちらを参照 (Amazonリンク)</a></p>
+            </div>
+
+            <div class="break-time">12:00-13:00 昼休憩</div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 13:00-15:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター3階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 外科</span>
+                </div>
+                <div class="session-title">縫合実習</div>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 15:00-16:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 場所未定</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">頻用薬の使い方</div>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 16:00-17:00</span>
+                    <span class="meta-tag"><strong>場所:</strong> 場所未定</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">2年目の他己紹介</div>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary>
+            <div class="summary-title">4/10 (金) 輸液・評価試験等</div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-11:30</span>
+                    <span class="meta-tag"><strong>場所:</strong> 救命センター3階</span>
+                    <span class="meta-tag"><strong>担当:</strong> 研修医2年目</span>
+                </div>
+                <div class="session-title">輸液</div>
+            </div>
+
+            <div class="break-time">11:30-12:30 昼休憩</div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 12:30-15:00</span>
+                </div>
+                <div class="session-title">基本的臨床能力評価試験</div>
+            </div>
+
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 15:00-17:00</span>
+                </div>
+                <div class="session-title">静脈路確保 / エコー</div>
+                <p>※2チームに分かれます</p>
+                <ul>
+                    <li>① 静脈路確保（看護科／中央採血室）</li>
+                    <li>② エコー（研修医2年目／救命センター1階）</li>
+                </ul>
+            </div>
+        </div>
+    </details>
+
+    <details>
+        <summary class="has-task">
+            <div class="summary-title">4/11 (土) ICLS講習会② <span class="badge">事前課題あり</span></div>
+        </summary>
+        <div class="details-content">
+            <div class="session-card">
+                <div class="meta-info">
+                    <span class="meta-tag"><strong>時間:</strong> 9:00-17:30</span>
+                    <span class="meta-tag"><strong>場所:</strong> 南8階講堂</span>
+                </div>
+                
+                <div class="attendee-box">
+                    ⚠️ 受講者：佐藤、永山、松本、森川、吉村、和田
+                </div>
+
+                <div class="session-title">ICLS講習会②</div>
+                <p>心停止患者は年間200人ほど搬送されます。必ず出会うので胸骨圧迫、マスク換気、除細動はマスターしましょう。こんな感じのシミュレーションをするので心停止患者に対するACLSアルゴリズムを頭に入れておこう。</p>
+                
+                <div class="task">
+                    <input type="checkbox" class="progress-check" id="task_icls2">
+                    <div class="task-info">
+                        <strong>【事前課題】 ACLSアルゴリズム動画視聴</strong>
+                        <p style="color: #d9534f; font-weight: bold; font-size: 0.9rem; margin: 5px 0;">※動画は4/4または4/11のどちらか1回視聴すればOKです。</p>
+                        <div>
+                            <a href="https://youtu.be/TK88f2zT4jQ?si=Ful36B_PIBjJWmZr" target="_blank" class="btn">シミュレーション動画を見る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </details>
+
+    <details id="recommended-books" style="margin-top: 30px; border: 2px solid var(--primary-color);">
+        <summary style="background-color: white; color: var(--primary-color);">
+            <div class="summary-title">📚 初期研修医向けおすすめアプリ・書籍</div>
+        </summary>
+        <div class="details-content">
+            <h4>📱 アプリ</h4>
+            <div class="session-card">
+                <strong>医師向け臨床支援アプリHOKUTO</strong><br>
+                <a href="https://hokuto.app/" target="_blank">https://hokuto.app/</a>
+            </div>
+
+            <h4>📖 書籍</h4>
+            <div class="session-card">
+                <strong>① 研修医の羅針盤 「現場の壁」を乗り越える、国試に出ない必須3スキル（2024）</strong><br>
+                三谷 雄己 (著)，高場章宏（著）<br>
+                <span style="color: #666; font-size: 0.9em;">当院発！研修医が現場で必ず躓くポイントを解説した本！</span><br>
+                <a href="https://dancing-doctor.com/compass-for-resident/" target="_blank">詳細リンク</a>
+            </div>
+            
+            <div class="session-card">
+                <strong>② みんなの救命救急科（2022）</strong><br>
+                三谷 雄己 (著)，志馬 伸朗 (監修)<br>
+                <span style="color: #666; font-size: 0.9em;">救急対応のはじめの一歩，Primary surveyを詳しくイラストたっぷりに解説してある本！</span><br>
+                <a href="https://dancing-doctor.com/emergency-department-for-everyone/" target="_blank">詳細リンク</a>
+            </div>
+        </div>
+    </details>
+
+</div>
+
+<script>
+    // 書籍リンクをクリックした際に該当項目を開いてスクロールする関数
+    function openBooks() {
+        const booksSection = document.getElementById('recommended-books');
+        booksSection.open = true; // アコーディオンを開く
+        booksSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); // スムーズにスクロール
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const checkboxes = document.querySelectorAll('.progress-check');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        checkboxes.forEach((cb) => {
+            const savedState = localStorage.getItem(cb.id);
+            if (savedState === 'true') {
+                cb.checked = true;
+            }
+            cb.addEventListener('change', updateProgress);
+        });
+
+        function updateProgress() {
+            let checkedCount = 0;
+            checkboxes.forEach((cb) => {
+                if (cb.checked) checkedCount++;
+                localStorage.setItem(cb.id, cb.checked);
+            });
+
+            const total = checkboxes.length;
+            const percentage = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+            
+            progressBar.style.width = percentage + '%';
+            progressText.innerText = percentage + '% 完了';
+            
+            if (percentage === 100) {
+                progressBar.style.backgroundColor = "#17a2b8";
+                progressText.innerText = "100% 完了！素晴らしいです！";
+            } else {
+                progressBar.style.backgroundColor = "#28a745";
+            }
+        }
+
+        updateProgress();
+    });
+</script>
+
+</body>
+</html>
